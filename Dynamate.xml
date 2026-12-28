@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<rom-definition version="1.0">
+    <rom type="cartridge" title="Dynamate" version="1.0" />
+    <binary path="obj/dynamate.vbin" />
+    <textures>
+        <texture path="obj/texture0.vtex" />
+        <texture path="obj/texture1.vtex" />
+        <texture path="obj/FontDark.vtex" />
+        <texture path="obj/FontLight.vtex" />
+        <texture path="obj/Roboto_Black_17.vtex" />
+    </textures>
+    <sounds>
+        <sound path="obj/menu.vsnd" />
+        <sound path="obj/select.vsnd" />
+        <sound path="obj/error.vsnd" />
+        <sound path="obj/explode.vsnd" />
+        <sound path="obj/move.vsnd" />
+        <sound path="obj/teleport.vsnd" />
+        <sound path="obj/passlevel.vsnd" />
+        <sound path="obj/fail.vsnd" />
+        <sound path="obj/title_music.vsnd" />
+    </sounds>
+</rom-definition>

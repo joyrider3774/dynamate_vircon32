@@ -1,0 +1,2 @@
+title.wav: made by Don Skeeto for the GP2X version of Dynamate, reused in the Playdate and this version.
+It is the Playdate version's music (assets/.original/music), converted to 44100 Hz 16 bit stereo for wav2vircon.

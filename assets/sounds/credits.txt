@@ -1,0 +1,2 @@
+Some of the sounds come from the GP32 version of Dynamate made by Flavor.
+They are the Playdate version's sounds (assets/.original/sounds), converted to 44100 Hz 16 bit stereo for wav2vircon.

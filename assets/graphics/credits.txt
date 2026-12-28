@@ -1,0 +1,3 @@
+The graphics are a modified version of the graphics made by Flavor for the GP32 version of Dynamate, as used in my GP2X and Playdate versions.
+They are the Playdate version's colour graphics (assets/.original/graphics), scaled 1.5 times by tools/make_assets.py.
+The menu fonts (darkfont14pt, lightfont14pt) come with those graphics and are turned into src/fonts/FontDark and FontLight by tools/make_assets.py.

@@ -1,0 +1,2 @@
+Roboto-Black.ttf: Roboto Black by Google (https://fonts.google.com/specimen/Roboto), licensed under the Apache License 2.0, see Roboto-LICENSE.txt.
+It is turned into src/fonts/Roboto_Black_17 (.png and .h) with ttftovircon32 (https://github.com/joyrider3774/ttftovircon32): ttftovircon Roboto-Black.ttf 17
