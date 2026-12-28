@@ -1,0 +1,53 @@
+name: Build
+
+# Only run by hand, from the Actions tab (Run workflow)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (for example v1.0). Leave empty for a normal build; when filled in it is the tag of a new release with the ROM'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  DEVTOOLS_URL: https://github.com/vircon32/ComputerSoftware/releases/download/devtools-v26.11.05/Vircon32-DevTools-26.11.05-linux-x86_64.deb
+
+jobs:
+  build:
+    name: Build Dynamate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Install the Vircon32 DevTools
+        run: |
+          curl -sSL -o devtools.deb "$DEVTOOLS_URL"
+          sudo apt-get update
+          sudo apt-get install -y ./devtools.deb
+          echo "/usr/local/Vircon32/DevTools" >> "$GITHUB_PATH"
+
+      - name: Build the ROM
+        run: bash ./Make.sh
+
+      - name: Store build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dynamate-Vircon32
+          path: |
+            bin/Dynamate.v32
+            README.md
+            LICENSE
+
+      - name: Make the release
+        if: ${{ inputs.version != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          name: Dynamate Vircon32 ${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          files: bin/Dynamate.v32
